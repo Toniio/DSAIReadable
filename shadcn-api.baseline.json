@@ -1,6 +1,6 @@
 {
   "source": "https://ui.shadcn.com/r/styles/radix-lyra",
-  "fetched": "2026-11-07",
+  "fetched": "2026-11-30",
   "dom": {
     "common": [
       "about",
@@ -619,40 +619,6 @@
           "name"
         ]
       },
-      "5dde3695ea": {
-        "add": [
-          "accept",
-          "alt",
-          "autoComplete",
-          "capture",
-          "checked",
-          "disabled",
-          "form",
-          "formAction",
-          "formEncType",
-          "formMethod",
-          "formNoValidate",
-          "formTarget",
-          "height",
-          "list",
-          "max",
-          "maxLength",
-          "min",
-          "minLength",
-          "multiple",
-          "name",
-          "pattern",
-          "placeholder",
-          "readOnly",
-          "required",
-          "size",
-          "src",
-          "step",
-          "type",
-          "value",
-          "width"
-        ]
-      },
       "5df36366d3": {
         "add": [
           "disabled",
@@ -974,7 +940,7 @@
           "dir"
         ]
       },
-      "6a6bdd2809": {
+      "6a3d6aafaa": {
         "add": [
           "accept",
           "alt",
@@ -982,40 +948,6 @@
           "capture",
           "checked",
           "disabled",
-          "form",
-          "formAction",
-          "formEncType",
-          "formMethod",
-          "formNoValidate",
-          "formTarget",
-          "height",
-          "list",
-          "max",
-          "maxLength",
-          "min",
-          "minLength",
-          "multiple",
-          "name",
-          "pattern",
-          "placeholder",
-          "readOnly",
-          "required",
-          "size",
-          "src",
-          "step",
-          "width"
-        ],
-        "drop": [
-          "onChange"
-        ]
-      },
-      "6e5593b02b": {
-        "add": [
-          "accept",
-          "alt",
-          "autoComplete",
-          "capture",
-          "checked",
           "form",
           "formAction",
           "formEncType",
@@ -1039,51 +971,14 @@
           "step",
           "type",
           "value",
+          "webkitdirectory",
           "width"
-        ],
-        "drop": [
-          "className",
-          "color",
-          "defaultChecked",
-          "defaultValue",
-          "style"
         ]
       },
       "7a8968e4dd": {
         "add": [
           "form",
           "htmlFor"
-        ]
-      },
-      "7b7ab90f8a": {
-        "add": [
-          "accept",
-          "alt",
-          "autoComplete",
-          "capture",
-          "checked",
-          "disabled",
-          "formAction",
-          "formEncType",
-          "formMethod",
-          "formNoValidate",
-          "formTarget",
-          "height",
-          "list",
-          "max",
-          "maxLength",
-          "min",
-          "minLength",
-          "multiple",
-          "pattern",
-          "placeholder",
-          "readOnly",
-          "required",
-          "size",
-          "src",
-          "step",
-          "value",
-          "width"
         ]
       },
       "7e43299827": {
@@ -1141,7 +1036,39 @@
           "type"
         ]
       },
-      "a5cae41ffe": {
+      "a1bec040d6": {
+        "add": [
+          "accept",
+          "alt",
+          "autoComplete",
+          "capture",
+          "checked",
+          "disabled",
+          "formAction",
+          "formEncType",
+          "formMethod",
+          "formNoValidate",
+          "formTarget",
+          "height",
+          "list",
+          "max",
+          "maxLength",
+          "min",
+          "minLength",
+          "multiple",
+          "pattern",
+          "placeholder",
+          "readOnly",
+          "required",
+          "size",
+          "src",
+          "step",
+          "value",
+          "webkitdirectory",
+          "width"
+        ]
+      },
+      "b0b381b212": {
         "add": [
           "accept",
           "alt",
@@ -1170,12 +1097,54 @@
           "src",
           "step",
           "type",
+          "webkitdirectory",
           "width"
         ],
         "drop": [
           "children",
           "nonce",
           "onChange"
+        ]
+      },
+      "b3fef5c69a": {
+        "add": [
+          "accept",
+          "alt",
+          "autoComplete",
+          "capture",
+          "checked",
+          "form",
+          "formAction",
+          "formEncType",
+          "formMethod",
+          "formNoValidate",
+          "formTarget",
+          "height",
+          "list",
+          "max",
+          "maxLength",
+          "min",
+          "minLength",
+          "multiple",
+          "name",
+          "pattern",
+          "placeholder",
+          "readOnly",
+          "required",
+          "size",
+          "src",
+          "step",
+          "type",
+          "value",
+          "webkitdirectory",
+          "width"
+        ],
+        "drop": [
+          "className",
+          "color",
+          "defaultChecked",
+          "defaultValue",
+          "style"
         ]
       },
       "b7d7e810fe": {
@@ -1547,6 +1516,42 @@
           "defaultChecked",
           "defaultValue",
           "style"
+        ]
+      },
+      "e9d842fe9a": {
+        "add": [
+          "accept",
+          "alt",
+          "autoComplete",
+          "capture",
+          "checked",
+          "disabled",
+          "form",
+          "formAction",
+          "formEncType",
+          "formMethod",
+          "formNoValidate",
+          "formTarget",
+          "height",
+          "list",
+          "max",
+          "maxLength",
+          "min",
+          "minLength",
+          "multiple",
+          "name",
+          "pattern",
+          "placeholder",
+          "readOnly",
+          "required",
+          "size",
+          "src",
+          "step",
+          "webkitdirectory",
+          "width"
+        ],
+        "drop": [
+          "onChange"
         ]
       },
       "ece7db12bc": {
@@ -2920,7 +2925,7 @@
         "kind": "component",
         "element": "ComboboxPrimitive.Input",
         "base": "ComboboxPrimitive.Input.Props",
-        "dom": "6e5593b02b",
+        "dom": "b3fef5c69a",
         "props": {
           "className": {},
           "disabled": {
@@ -3089,7 +3094,7 @@
         "kind": "component",
         "element": "ComboboxPrimitive.Input",
         "base": "ComboboxPrimitive.Input.Props",
-        "dom": "6e5593b02b",
+        "dom": "b3fef5c69a",
         "props": {
           "className": {},
           "disabled": {},
@@ -3183,7 +3188,7 @@
         "kind": "component",
         "element": "CommandPrimitive.Input",
         "base": "React.ComponentProps<typeof CommandPrimitive.Input>",
-        "dom": "6a6bdd2809",
+        "dom": "e9d842fe9a",
         "props": {
           "asChild": {},
           "onValueChange": {},
@@ -4227,7 +4232,7 @@
         "kind": "component",
         "element": "<input>",
         "base": "React.ComponentProps<\"input\">",
-        "dom": "5dde3695ea",
+        "dom": "6a3d6aafaa",
         "props": {}
       }
     ],
@@ -4283,7 +4288,7 @@
         "kind": "component",
         "element": "Input",
         "base": "React.ComponentProps<\"input\">",
-        "dom": "5dde3695ea",
+        "dom": "6a3d6aafaa",
         "props": {}
       },
       {
@@ -4301,7 +4306,7 @@
         "kind": "component",
         "element": "OTPInput",
         "base": "React.ComponentProps<typeof OTPInput>",
-        "dom": "a5cae41ffe",
+        "dom": "b0b381b212",
         "props": {
           "children": {},
           "containerClassName": {
@@ -5329,7 +5334,7 @@
         "kind": "component",
         "element": "QuestionnairePrimitive.Input",
         "base": "React.ComponentProps<typeof QuestionnairePrimitive.Input>",
-        "dom": "7b7ab90f8a",
+        "dom": "a1bec040d6",
         "props": {
           "render": {},
           "type": {}
@@ -5916,7 +5921,7 @@
         "kind": "component",
         "element": "Input",
         "base": "React.ComponentProps<typeof Input>",
-        "dom": "5dde3695ea",
+        "dom": "6a3d6aafaa",
         "props": {}
       },
       {
