@@ -5514,6 +5514,7 @@
           "minSize": {},
           "onResize": {},
           "panelRef": {},
+          "snapSizes": {},
           "style": {}
         }
       },
@@ -5537,6 +5538,7 @@
           "orientation": {},
           "resizePreviewMode": {},
           "resizeTargetMinimumSize": {},
+          "snapBehavior": {},
           "style": {}
         }
       }
