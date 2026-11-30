@@ -1906,7 +1906,7 @@
       "title": "Chart",
       "description": "A container and a set of helpers for data visualization, built on `recharts`: theming, tooltips and a legend, all configured through a `ChartConfig` object.",
       "dependencies": [
-        "recharts@^3.11.1"
+        "recharts@^3.11.2"
       ],
       "registryDependencies": [
         "Toniio/DSAIReadable/design-system"
@@ -2651,7 +2651,7 @@
       "title": "Resizable",
       "description": "Resizable panels: an area split into sections the user adjusts by dragging the handles between them.",
       "dependencies": [
-        "react-resizable-panels@^4.24.3"
+        "react-resizable-panels@^4.25.1"
       ],
       "registryDependencies": [
         "Toniio/DSAIReadable/design-system"
