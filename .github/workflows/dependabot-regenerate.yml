@@ -2,11 +2,13 @@ name: Dependabot regenerate
 
 # `registry.json` and `mcp-server/context/ds-metadata.json` copy dependency
 # versions from `package.json`, a Prettier bump can reformat code, a
-# Tailwind bump can change the generated Tokens sections of the specs, and
-# `site/generated/mcp/` records what the MCP server answers with them.
-# Dependabot runs none of the generators, so each such update would turn
-# `registry`, `context-freshness`, `mcp-test`, `lint` and `site` red. This
-# workflow regenerates those files on Dependabot PRs and pushes the result.
+# Tailwind bump can change the generated Tokens sections of the specs,
+# `site/generated/mcp/` records what the MCP server answers with them, and
+# `shadcn-api.baseline.json` holds the upstream API as the installed types
+# print it. Dependabot runs none of the generators, so each such update would
+# turn `registry`, `context-freshness`, `mcp-test`, `lint`, `index-schema` and
+# `site` red. This workflow regenerates those files on Dependabot PRs and
+# pushes the result.
 #
 # Two jobs, on purpose:
 # - `regenerate` runs the PR's code (npm ci, the generators, Prettier) with a
@@ -55,6 +57,17 @@ jobs:
       # strings are classes.
       - run: npm run specs:tokens
       - run: npm run specs:states
+      # The baseline is upstream's source read with the types installed here: a
+      # bump of @types/react or of a Radix package gives both sides a new prop,
+      # and only the components follow (`webkitdirectory` on every input, in
+      # Toniio/DSAIReadable#226). Refetched only when the check fails, so that
+      # the file does not move with every PR. A refetch also brings what
+      # shadcn/ui changed since the last one: `index-schema` then fails in the
+      # PR on whatever departs from the components, for a person to settle. A
+      # registry that does not answer must not hold the other files back.
+      - name: Refetch the shadcn/ui baseline when its check fails
+        continue-on-error: true
+        run: npm run index:shadcn || npm run shadcn:baseline
       - run: npm run format
       # Staged first so that a newly generated, untracked file is in the patch.
       - name: Build the patch

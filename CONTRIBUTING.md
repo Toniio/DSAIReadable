@@ -420,6 +420,13 @@ PR: a read-only job runs `registry:build`, `generate-context`, `specs:tokens`,
 a second job, which runs none of the PR's code, pushes the result as one
 `chore(deps)` commit. CI then runs again on that commit.
 
+`shadcn-api.baseline.json` is the upstream source read with the installed
+types, so an update of `@types/react` or of a Radix package can add a prop that
+only the baseline lacks. When `index:shadcn` fails, the same job runs
+`shadcn:baseline` and the refetched file joins the commit. A refetch also brings
+what shadcn/ui changed since the previous one: review that part of the diff as
+you would after running the command yourself.
+
 The push uses a GitHub App token: a push made with `GITHUB_TOKEN` does not
 trigger any workflow, so the required checks would never report on the new
 commit. The App needs a single repository permission, **Contents: read and
