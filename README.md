@@ -1,5 +1,7 @@
 # DSAIReadable — an AI-readable design system
 
+![DSAIReadable, an AI-readable design system: the name surrounded by chart, settings, sign-in and code components in the dark lyra theme](./.github/assets/cover.png)
+
 > **React 19 · Next.js 16 · Tailwind CSS v4 · shadcn/ui (radix-lyra) · TypeScript 5**
 
 A design system built to be **read and used by LLMs as well as by people**. Every component, every token and every composition rule is documented in a structured, machine-readable format that MCP agents and any AI code generator can consume.
