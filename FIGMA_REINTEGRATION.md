@@ -15,6 +15,11 @@
 > `children` slot afterwards (§ 7), and the pattern screens, PasswordInput and
 > CommandDialog were rebuilt on it. A check of the instances then moved every
 > opacity modifier off the paints bound to a variable (§ 7).
+>
+> An audit of the file against `main`, on 2026-12-03, found the variables, the
+> styles, the properties and the bindings in step with the code. It redrew the
+> one focus ring an effect had drawn (§ 7), and it named the layers of the
+> pattern screens that no instance can stand for (§ 9).
 
 The code is the source of truth, and it stays so. The Figma library is a
 rendering of it: every variable, style and component below is read from a file
@@ -278,7 +283,8 @@ the `dark` style by hand. Nova keeps lyra's shadows.
   An agent that can write vectors, through Figma's MCP server, adds the
   component from the package's path. One that cannot stops and names the
   Phosphor icon it lacks: it draws no look-alike. The `Icons` page carries the
-  same rule in a Spec block, for the people who design in the file.
+  same rule in two Spec blocks, one for the people who design in the file and
+  one for agents, and in a diagram of the path an icon takes.
 
 - **Artwork**: `Logo` and `Illustration` are placeholders drawn as inline SVG in
   `components/ui/logo.tsx` and `components/ui/illustration.tsx`. Their paths
@@ -297,22 +303,23 @@ the `dark` style by hand. Nova keeps lyra's shadows.
 | `Theme check`                         | Four frames, each set to one mode of the `Semantic` collection, each holding an instance of the same sample component                                                                                                                       |
 | `Patterns`, once the components exist | The 12 page patterns of `specs/patterns/`, each a screen of 1280 by 800 made of instances, a container holding its content in its `children` slot (§ 7). A frame takes no documentation link: the link to the pattern spec is an annotation |
 
-The 67 components by category, as each spec's Metadata says (`beta` marks the
-17 components whose API can still change):
+The 67 components by category, as each spec's Metadata says. All of them are
+`stable`: the 17 that v0.5.0 still marked `beta` no longer are, and no
+description in the file carries a status.
 
-| Category     | Components                                                                                                                                                                             |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Forms        | Button, Checkbox, Combobox (beta), Command, Field (beta), Input, InputGroup (beta), InputOtp, Label, NativeSelect, PasswordInput, RadioGroup, Select, Slider, Switch, Textarea, Toggle |
-| Layout       | AspectRatio, Card, Collapsible, Direction (beta), Resizable, ScrollArea, Separator, Sidebar, Skeleton                                                                                  |
-| Overlay      | AlertDialog, ContextMenu, Dialog, Drawer, DropdownMenu, HoverCard, Popover, Sheet                                                                                                      |
-| Navigation   | Accordion, Breadcrumb, Menubar, NavigationMenu, Pagination, Tabs                                                                                                                       |
-| Data         | Calendar, Carousel, Chart, Progress, Table                                                                                                                                             |
-| Feedback     | Alert, Empty (beta), Sonner, Spinner (beta), Tooltip                                                                                                                                   |
-| Conversation | Attachment (beta), Bubble (beta), Marker (beta), Message (beta), MessageScroller (beta), Questionnaire (beta), Trace (beta)                                                            |
-| Misc         | Avatar, Badge, ButtonGroup (beta), Item (beta), Kbd (beta), ToggleGroup                                                                                                                |
-| Typography   | CodeBlock (beta), Heading                                                                                                                                                              |
-| Media        | Illustration                                                                                                                                                                           |
-| Brand        | Logo                                                                                                                                                                                   |
+| Category     | Components                                                                                                                                                        |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Forms        | Button, Checkbox, Combobox, Command, Field, Input, InputGroup, InputOtp, Label, NativeSelect, PasswordInput, RadioGroup, Select, Slider, Switch, Textarea, Toggle |
+| Layout       | AspectRatio, Card, Collapsible, Direction, Resizable, ScrollArea, Separator, Sidebar, Skeleton                                                                    |
+| Overlay      | AlertDialog, ContextMenu, Dialog, Drawer, DropdownMenu, HoverCard, Popover, Sheet                                                                                 |
+| Navigation   | Accordion, Breadcrumb, Menubar, NavigationMenu, Pagination, Tabs                                                                                                  |
+| Data         | Calendar, Carousel, Chart, Progress, Table                                                                                                                        |
+| Feedback     | Alert, Empty, Sonner, Spinner, Tooltip                                                                                                                            |
+| Conversation | Attachment, Bubble, Marker, Message, MessageScroller, Questionnaire, Trace                                                                                        |
+| Misc         | Avatar, Badge, ButtonGroup, Item, Kbd, ToggleGroup                                                                                                                |
+| Typography   | CodeBlock, Heading                                                                                                                                                |
+| Media        | Illustration                                                                                                                                                      |
+| Brand        | Logo                                                                                                                                                              |
 
 ---
 
@@ -379,7 +386,12 @@ How a class becomes a property of a layer:
   1px solid stroke in `color/border/focus`, and around it a halo
   `space/focus-ring-width` wide (2px) in the same color at 50%, a layer
   opacity, the weight of each bound to its variable. A destructive or invalid
-  control draws the ring its States table gives.
+  control draws the ring its States table gives. The halo is a layer, never an
+  effect, although the code draws it as a box shadow: a drop shadow with a
+  spread draws nothing on a frame that has no fill, and an effect color bound
+  to a variable loses its alpha on an instance, as a paint does. A root the
+  code clips (`overflow-hidden` on CodeBlock) therefore stops clipping in its
+  `focus` variant, as the rule on opacity modifiers says.
 - **Target size**: a pointer target is at least `size/target/min`, 24px.
 
 The size of a component set stays bounded: the full matrix of `variant` and
@@ -606,6 +618,10 @@ defect to work around:
 | `border-transparent`                                               | A stroke whose paint is transparent and bound to no variable: `transparent` is not a token                                                                                  |
 | A backdrop blur (`backdrop-blur-xs` of an overlay)                 | A layer blur with no style: the code names no token for it                                                                                                                  |
 | The text of a toast, 13px from the stylesheet of `sonner`          | A raw 13px: the code sets the typeface of a toast, not its size                                                                                                             |
+| A focus ring drawn as a box shadow (`ring-ring/50`)                | A layer with an outside stroke and a layer opacity: an effect bound to a variable keeps no alpha on an instance (§ 7)                                                       |
+| An icon beside the label of a `Button`                             | `Button` holds a text. A screen draws a frame bound to the variables of the button, holding an instance of the icon and an instance of `Button` for the label               |
+| The `value` of a `Progress`                                        | No property holds a number. A screen draws the track and its indicator, moved as the code moves it, and an annotation gives `value` and `max`                               |
+| A root that renders no element, around a screen's content          | A plain frame named after it (`Dialog`, `AlertDialog`, `SidebarProvider`), which places the instances of its parts                                                          |
 
 ---
 
@@ -646,6 +662,8 @@ defect to work around:
       Primitive variable.
 - [ ] No paint bound to a variable has an opacity other than the alpha of its
       variable.
+- [ ] No layer draws a shadow that is not an effect style: a focus ring is a
+      layer, never an effect.
 - [ ] A new instance of each variant renders as the variant does.
 - [ ] Every variant of one size has the same width in every state that adds no
       content (`loading` adds a spinner).
@@ -659,7 +677,9 @@ defect to work around:
 **Screens**
 
 - [ ] `Theme check`: four frames, one per mode, that hold the same sample.
-- [ ] `Patterns`: 12 screens, with no raw value and no detached instance.
+- [ ] `Patterns`: 12 screens, with no raw value and no detached instance. A
+      frame named after a component is one of those § 9 declares: a `Button`
+      with an icon, a `Progress` with a value, a root that renders no element.
 
 **Against the site**
 
@@ -683,9 +703,14 @@ defect to work around:
    Five foundations fit, at 94 KB: `specs/foundations/color.md`,
    `typography.md`, `radius.md`, `spacing.md` and `voice-and-tone.md`. They are
    written for code, and name the same roles and tokens the variables carry.
-3. **Report the node ids.** Every spec keeps an empty `figma_node_id` row in its
-   Metadata, the anchor for the Figma component. Filling those rows is a change of
-   this repository, with its own pull request.
+3. **Report the node ids.** The `figma_node_id` row of a spec's Metadata is the
+   anchor for the Figma component, and the site shows it on the component's
+   page. The first build filled the 66 rows; `Direction`, which has nothing to
+   draw, keeps an empty one. The id is that of the root component of the
+   section: the one named as the spec, or as its main export when the two
+   differ (`ChartContainer`, `InputOTP`, `ResizablePanelGroup`, `Toaster`). A
+   component built again from scratch gets a new id, and its row changes in a
+   pull request of this repository.
 4. **Decide what comes back into the repository.** The removed layer did five
    jobs, each independent of the others:
 
@@ -695,7 +720,7 @@ defect to work around:
    | Pushing the tokens to Figma variables                              | Replaced by § 4. A script returns only if the variables must follow each release without a prompt |
    | Detecting drift between the tokens and the variables               | Not rebuilt. It was part of `tokens-validate`, so it could fail CI on a change made in Figma      |
    | Code Connect, the mapping from a Figma component to its React code | Not rebuilt. With names and values verbatim (§ 3), a mapping is one line per component            |
-   | Inventory metadata (`figma_node_id`, the library's file key)       | The empty row of each spec; nothing reads it today                                                |
+   | Inventory metadata (`figma_node_id`, the library's file key)       | The `figma_node_id` row of each spec, which the site shows; the file key stays out                |
 
    The spec of that layer — its scripts, its dependencies, its configuration and
    the node ids of the former file — is the version of this document at the
