@@ -69,8 +69,10 @@ import {
 /**
  * What tw-animate-css's `enter` or `exit` keyframes read on an element: its
  * animation, the opacity it fades from or to, and the five variables of the
- * movement. Each one is registered with `syntax: "*"`, so Chromium returns
- * its value as written: "0", or "1" for the scale.
+ * movement. The translations and the rotation are registered with a type, so
+ * Chromium returns their computed value, unit included: "0px", "0deg". The
+ * blur has no initial value: it reads as empty when nothing sets it, and the
+ * keyframes then apply no filter.
  */
 function motion(element: Element, phase: "enter" | "exit") {
   const style = getComputedStyle(element)
@@ -92,11 +94,11 @@ function fadeOnly(animationName: "enter" | "exit") {
   return {
     animationName,
     opacity: "0",
-    translateX: "0",
-    translateY: "0",
+    translateX: "0px",
+    translateY: "0px",
     scale: "1",
-    rotate: "0",
-    blur: "0",
+    rotate: "0deg",
+    blur: "",
   }
 }
 
