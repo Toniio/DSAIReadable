@@ -1990,7 +1990,7 @@
       "title": "Combobox",
       "description": "A text input with autocomplete that picks from a filterable list of options; supports single and multiple selection (chips).",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -2651,7 +2651,7 @@
       "title": "Resizable",
       "description": "Resizable panels: an area split into sections the user adjusts by dragging the handles between them.",
       "dependencies": [
-        "react-resizable-panels@^4.27.5"
+        "react-resizable-panels@^4.28.1"
       ],
       "registryDependencies": [
         "Toniio/DSAIReadable/design-system"
